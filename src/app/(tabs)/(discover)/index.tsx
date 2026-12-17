@@ -90,7 +90,7 @@ export default function Discover() {
       </Card>
 
       <View>
-        <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end' }}>
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'flex-end', columnGap: 12 }}>
           <View>
             <Eyebrow>More waves. Better prices.</Eyebrow>
             <H2 style={{ marginBottom: 4 }}>Daily Deals 🔥</H2>
@@ -198,7 +198,7 @@ function WorldDirectory() {
 
 const styles = StyleSheet.create({
   hero: { borderRadius: 22, minHeight: 228, padding: 23, paddingTop: 27, overflow: 'hidden', backgroundColor: colors.deep },
-  search: { marginTop: -15, marginHorizontal: 8, marginBottom: 28, gap: 10, borderRadius: 18, shadowColor: '#194761', shadowOpacity: 0.06, shadowRadius: 12, shadowOffset: { width: 0, height: 10 } },
+  search: { marginTop: 16, marginBottom: 28, gap: 10, borderRadius: 18, shadowColor: '#194761', shadowOpacity: 0.06, shadowRadius: 12, shadowOffset: { width: 0, height: 10 } },
   dealPill: { borderWidth: 1, borderColor: colors.dealLine, backgroundColor: colors.dealBg, color: colors.deal, fontFamily: fonts.bold, fontSize: 11, paddingHorizontal: 10, paddingVertical: 6, borderRadius: 20, overflow: 'hidden', marginBottom: 12 },
   dealLoc: { fontFamily: fonts.regular, fontSize: 12, color: colors.muted, marginTop: 12 },
   dealNote: { fontFamily: fonts.regular, fontSize: 11, color: colors.deal, marginTop: 4 },
