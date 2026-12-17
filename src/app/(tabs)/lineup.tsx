@@ -22,7 +22,7 @@ export default function Lineup() {
   return (
     <Screen>
       <Eyebrow>Your waves, all together</Eyebrow>
-      <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+      <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', columnGap: 12, rowGap: 8 }}>
         <H1 style={{ marginBottom: 0 }}>My Lineup</H1>
         <Button variant="secondary" label="+ Add a past surf" style={{ minHeight: 40, paddingHorizontal: 12 }} onPress={() => router.push('/log')} />
       </View>
@@ -37,7 +37,7 @@ export default function Lineup() {
           ] as [Tab, string, number][]
         ).map(([id, label, count]) => (
           <Pressable key={id} accessibilityRole="tab" accessibilityState={{ selected: tab === id }} onPress={() => setTab(id)} style={[styles.seg, tab === id && styles.segActive]}>
-            <Text style={[styles.segText, tab === id && { color: colors.blue, fontFamily: fonts.bold }]}>{label}</Text>
+            <Text numberOfLines={1} style={[styles.segText, tab === id && { color: colors.blue, fontFamily: fonts.bold }]}>{label}</Text>
             <Text style={styles.segCount}>{count}</Text>
           </Pressable>
         ))}
@@ -190,7 +190,7 @@ function SavedSessionRow({ saved, onRemove }: { saved: SavedSession; onRemove: (
 
 const styles = StyleSheet.create({
   segmented: { flexDirection: 'row', backgroundColor: '#e6eef2', borderRadius: 14, padding: 4 },
-  seg: { flex: 1, flexDirection: 'row', justifyContent: 'center', alignItems: 'center', gap: 6, paddingVertical: 11, borderRadius: 11 },
+  seg: { flexGrow: 1, flexBasis: 'auto', paddingHorizontal: 10, flexDirection: 'row', justifyContent: 'center', alignItems: 'center', gap: 6, paddingVertical: 11, borderRadius: 11 },
   segActive: { backgroundColor: colors.white, shadowColor: '#000', shadowOpacity: 0.06, shadowRadius: 4, elevation: 1 },
   segText: { fontFamily: fonts.medium, fontSize: 13, color: colors.ink },
   segCount: { fontFamily: fonts.bold, fontSize: 11, color: colors.blue, backgroundColor: colors.pale, paddingHorizontal: 6, borderRadius: 5, overflow: 'hidden' },

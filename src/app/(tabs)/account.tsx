@@ -1,5 +1,6 @@
 import { router } from 'expo-router';
 import { Pressable, Share, StyleSheet, Text, View } from 'react-native';
+import Svg, { Path } from 'react-native-svg';
 import { surfStats } from '../../lib/lineup';
 import { formatMoney, formatPoints } from '../../lib/rewards';
 import { useStore } from '../../state/store';
@@ -28,7 +29,11 @@ export default function Account() {
       <View style={styles.rewards}>
         <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
           <Text style={styles.rewardsTitle}>MyLineup rewards</Text>
-          <Text style={styles.star}>☆</Text>
+          <View style={styles.star}>
+            <Svg width={18} height={18} viewBox="0 0 24 24">
+              <Path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z" fill="none" stroke={colors.white} strokeWidth={1.6} strokeLinejoin="round" />
+            </Svg>
+          </View>
         </View>
         <Text style={styles.balance}>
           {formatPoints(state.rewardsCents / 10)} <Text style={styles.points}>points</Text>
@@ -104,7 +109,7 @@ const styles = StyleSheet.create({
   muted: { fontFamily: fonts.regular, fontSize: 12, color: colors.muted },
   rewards: { marginTop: 20, borderRadius: 20, padding: 22, backgroundColor: '#1f4e75' },
   rewardsTitle: { fontFamily: fonts.bold, fontSize: 15, color: colors.white },
-  star: { color: colors.white, fontSize: 18, borderWidth: 1, borderColor: 'rgba(255,255,255,0.4)', width: 36, height: 36, borderRadius: 18, textAlign: 'center', lineHeight: 34 },
+  star: { borderWidth: 1, borderColor: 'rgba(255,255,255,0.4)', width: 36, height: 36, borderRadius: 18, alignItems: 'center', justifyContent: 'center' },
   balance: { fontFamily: fonts.bold, fontSize: 48, color: colors.white, marginTop: 10 },
   points: { fontSize: 16, fontFamily: fonts.regular },
   credit: { fontFamily: fonts.regular, fontSize: 15, color: colors.white },
