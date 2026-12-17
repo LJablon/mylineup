@@ -43,6 +43,7 @@ npm run server          # http://localhost:8787
 Before going live:
 - The FareHarbor client in `server/fareharbor.ts` follows External API v1 (availabilities by date, availability detail, `bookings/validate`, `bookings`). Check it against the docs FareHarbor gives you, ideally on `demo.fareharbor.com`.
 - Checkouts are held in memory, so they need a durable store before real payments.
+- If FareHarbor times out or returns a 5xx after payment, the booking may or may not exist. The server does not refund or retry automatically. It marks the checkout `needs_review` and logs it, and someone has to reconcile it in FareHarbor and Stripe. FareHarbor's API reference should say whether it accepts an idempotency key for bookings; if it does, send the checkout id with it.
 - Redeeming reward points is turned off on the server until it can be honored at the pool.
 
 ## Tests

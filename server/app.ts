@@ -6,7 +6,7 @@ import { findSession, parkById, waveName } from '../src/lib/catalog';
 import { needsDsrtDirection } from '../src/lib/dsrt';
 import type { Session } from '../src/lib/types';
 import { validateContact, type Contact } from '../src/lib/validation';
-import { FareHarbor, matchAvailability, pickRate } from './fareharbor';
+import { FareHarbor, FareHarborError, matchAvailability, pickRate } from './fareharbor';
 
 /** The slice of the Stripe SDK this server uses (keeps tests free of network calls). */
 export interface StripeLike {
@@ -50,7 +50,8 @@ interface CheckoutRecord {
   availabilityPk?: number;
   ratePk?: number;
   paymentIntentId?: string;
-  state: 'pending' | 'booking' | 'booked';
+  // needs_review: paid, but whether FareHarbor booked it is unknown. A person must reconcile it; never retry or refund automatically.
+  state: 'pending' | 'booking' | 'booked' | 'needs_review';
   booking?: { confirmationCode: string; bookingUuid: string; amountCents: number; demo: boolean };
 }
 
@@ -154,6 +155,7 @@ export function createApp(deps: AppDeps = {}) {
       if (!record) throw new HttpError(404, 'Checkout not found. Start your booking again.');
       if (record.booking) return record.booking; // idempotent retries
       if (record.state === 'booking') throw new HttpError(409, 'This booking is already being confirmed.');
+      if (record.state === 'needs_review') throw new HttpError(409, 'We’re checking this booking with the pool and will email you. You won’t be charged twice.');
 
       if (record.mode === 'demo') {
         record.state = 'booked';
@@ -161,18 +163,40 @@ export function createApp(deps: AppDeps = {}) {
         return record.booking;
       }
 
-      const intent = await deps.stripe!.paymentIntents.retrieve(record.paymentIntentId!);
-      if (intent.status !== 'succeeded') throw new HttpError(402, 'Payment hasn’t completed. Please try again.');
+      // Claim the checkout before the first await, so a concurrent confirm for it gets the 409 above.
       record.state = 'booking';
+      let intentId: string;
+      try {
+        const intent = await deps.stripe!.paymentIntents.retrieve(record.paymentIntentId!);
+        if (intent.status !== 'succeeded') throw new HttpError(402, 'Payment hasn’t completed. Please try again.');
+        intentId = intent.id;
+      } catch (e) {
+        record.state = 'pending'; // nothing was booked: the guest can try again
+        throw e;
+      }
+
       try {
         const booking = await deps.fareharbor!.createBooking(record.company!, record.availabilityPk!, bookingBody(record.contact, record.ratePk!, record.surfers, record.id));
         record.state = 'booked';
         record.booking = { confirmationCode: booking.display_id, bookingUuid: booking.uuid, amountCents: record.amountCents, demo: false };
         return record.booking;
-      } catch {
-        // Never keep money for a spot the pool didn't confirm.
-        await deps.stripe!.refunds.create({ payment_intent: intent.id });
-        record.state = 'pending';
+      } catch (e) {
+        const rejected = e instanceof FareHarborError && e.status >= 400 && e.status < 500;
+        if (!rejected) {
+          // Timeout, dropped connection or 5xx: FareHarbor may have booked it. Refunding could leave a paid-for spot free,
+          // and retrying could book it twice, so hold the payment for a person to reconcile.
+          record.state = 'needs_review';
+          console.error(`Booking ${record.id} needs review: FareHarbor outcome unknown (payment ${intentId})`, e);
+          throw new HttpError(502, 'We couldn’t get a confirmation from the pool yet. We’ll check and email you. You won’t be charged twice.');
+        }
+        // FareHarbor explicitly refused: no spot was booked, so never keep the money.
+        try {
+          await deps.stripe!.refunds.create({ payment_intent: intentId });
+        } catch (refundError) {
+          record.state = 'needs_review';
+          console.error(`Booking ${record.id} needs review: refund failed (payment ${intentId})`, refundError);
+          throw new HttpError(502, 'The pool couldn’t confirm this booking. We’ll refund your payment and email you.');
+        }
         checkouts.delete(record.id);
         throw new HttpError(502, 'The pool couldn’t confirm this booking. Your payment has been refunded.');
       }

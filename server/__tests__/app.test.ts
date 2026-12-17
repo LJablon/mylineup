@@ -54,7 +54,7 @@ it('refuses to book when only one of Stripe and FareHarbor is configured', async
 describe('live mode (Stripe + FareHarbor)', () => {
   const RATE_CENTS = 21_550; // FareHarbor price incl. tax, per surfer
 
-  function setup({ bookFails = false, noSlot = false } = {}) {
+  function setup({ bookFails = false as false | 'rejected' | 'lost', noSlot = false } = {}) {
     const calls: { url: string; body?: any }[] = [];
     const fetch = jest.fn(async (url: string, init?: RequestInit) => {
       const body = init?.body ? JSON.parse(String(init.body)) : undefined;
@@ -76,7 +76,8 @@ describe('live mode (Stripe + FareHarbor)', () => {
         });
       if (url.endsWith('/bookings/validate/')) return ok({ is_bookable: true });
       if (url.endsWith('/bookings/'))
-        return bookFails
+        if (bookFails === 'lost') throw new TypeError('network request failed'); // FareHarbor may have committed it
+        return bookFails === 'rejected'
           ? ({ ok: false, status: 400, json: async () => ({ error: 'Sold out' }) } as Response)
           : ok({ booking: { pk: 1, uuid: 'fh-uuid', display_id: '#123456', status: 'booked' } });
       throw new Error('unexpected ' + url);
@@ -111,12 +112,45 @@ describe('live mode (Stripe + FareHarbor)', () => {
   });
 
   it('refunds the payment if FareHarbor cannot confirm the booking', async () => {
-    const { app, stripe, setStatus } = setup({ bookFails: true });
+    const { app, stripe, setStatus } = setup({ bookFails: 'rejected' });
     const checkout = await request(app).post('/api/checkout').send(order).expect(200);
     setStatus('succeeded');
     const res = await request(app).post('/api/bookings').send({ checkoutId: checkout.body.checkoutId }).expect(502);
     expect(res.body.error).toContain('refunded');
     expect(stripe.refunds.create).toHaveBeenCalledWith({ payment_intent: 'pi_1' });
+  });
+
+  it('books once when the same paid checkout is confirmed twice at the same time', async () => {
+    const { app, calls, stripe, setStatus } = setup();
+    const checkout = await request(app).post('/api/checkout').send(order).expect(200);
+    setStatus('succeeded');
+    const send = () => request(app).post('/api/bookings').send({ checkoutId: checkout.body.checkoutId });
+    const [a, b] = await Promise.all([send(), send()]);
+    expect([a.status, b.status].sort()).toEqual([200, 409]);
+    expect(calls.filter((c) => c.url.endsWith('/77/bookings/'))).toHaveLength(1);
+    expect(stripe.refunds.create).not.toHaveBeenCalled();
+    // Once booked, retries return the same booking.
+    expect((await send().expect(200)).body.confirmationCode).toBe('#123456');
+  });
+
+  it('lets the guest retry after confirming before payment completed', async () => {
+    const { app, setStatus } = setup();
+    const checkout = await request(app).post('/api/checkout').send(order).expect(200);
+    await request(app).post('/api/bookings').send({ checkoutId: checkout.body.checkoutId }).expect(402);
+    setStatus('succeeded');
+    await request(app).post('/api/bookings').send({ checkoutId: checkout.body.checkoutId }).expect(200);
+  });
+
+  it('holds the payment, without refunding or rebooking, when the FareHarbor response is lost', async () => {
+    const { app, calls, stripe, setStatus } = setup({ bookFails: 'lost' });
+    const checkout = await request(app).post('/api/checkout').send(order).expect(200);
+    setStatus('succeeded');
+    const res = await request(app).post('/api/bookings').send({ checkoutId: checkout.body.checkoutId }).expect(502);
+    expect(res.body.error).toContain('won’t be charged twice');
+    expect(stripe.refunds.create).not.toHaveBeenCalled();
+    // A retry must not create a second booking at FareHarbor.
+    await request(app).post('/api/bookings').send({ checkoutId: checkout.body.checkoutId }).expect(409);
+    expect(calls.filter((c) => c.url.endsWith('/77/bookings/'))).toHaveLength(1);
   });
 
   it('does not charge when FareHarbor has no slot at that time', async () => {
@@ -150,7 +184,10 @@ function fakeStripe() {
   const stripe = {
     paymentIntents: {
       create: jest.fn(async (p: { amount: number }) => ({ id: 'pi_1', client_secret: 'pi_1_secret', status, amount: p.amount })),
-      retrieve: jest.fn(async (id: string) => ({ id, status, amount: 0 })),
+      retrieve: jest.fn(async (id: string) => {
+        await new Promise((r) => setTimeout(r, 10)); // a real network round trip, so concurrent requests interleave
+        return { id, status, amount: 0 };
+      }),
     },
     refunds: { create: jest.fn(async () => ({})) },
   } satisfies StripeLike;
