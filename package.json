@@ -1,0 +1,86 @@
+{
+  "name": "mylineup-mobile",
+  "version": "1.0.0",
+  "main": "expo-router/entry",
+  "dependencies": {
+    "@expo-google-fonts/barlow-condensed": "^0.4.1",
+    "@expo-google-fonts/dm-sans": "^0.4.2",
+    "@react-native-async-storage/async-storage": "2.2.0",
+    "@stripe/stripe-react-native": "0.81.0",
+    "@types/jest": "30.0.0",
+    "expo": "~58.1.4",
+    "expo-asset": "~58.0.21",
+    "expo-constants": "~58.0.16",
+    "expo-font": "~58.0.12",
+    "expo-image": "~58.0.19",
+    "expo-linking": "~58.0.17",
+    "expo-location": "~58.0.24",
+    "expo-router": "~58.1.1",
+    "expo-splash-screen": "~58.0.15",
+    "expo-status-bar": "~58.0.6",
+    "expo-video": "~58.0.14",
+    "expo-web-browser": "~58.1.0",
+    "express": "^5.3.0",
+    "jest": "~30.5.2",
+    "jest-expo": "~58.0.17",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "react-native": "0.88.2",
+    "react-native-safe-area-context": "~5.11.1",
+    "react-native-screens": "~4.31.0",
+    "react-native-svg": "15.16.0",
+    "react-native-web": "^0.21.4",
+    "react-native-webview": "14.0.1",
+    "stripe": "^23.4.0"
+  },
+  "devDependencies": {
+    "@testing-library/react-native": "^14.1.1",
+    "@types/express": "^5.0.6",
+    "@types/jest": "30.0.0",
+    "@types/react": "~19.3.0",
+    "@types/supertest": "^7.2.1",
+    "eslint": "^9.0.0",
+    "eslint-config-expo": "~58.0.4",
+    "jest": "~30.5.2",
+    "jest-expo": "~58.0.17",
+    "supertest": "^7.3.2",
+    "tsx": "^4.23.16",
+    "typescript": "~6.0.3"
+  },
+  "scripts": {
+    "start": "expo start",
+    "android": "expo start --android",
+    "ios": "expo start --ios",
+    "web": "expo start --web",
+    "server": "tsx --env-file-if-exists=.env server/start.ts",
+    "test": "jest",
+    "typecheck": "tsc --noEmit",
+    "lint": "expo lint"
+  },
+  "private": true,
+  "jest": {
+    "projects": [
+      {
+        "displayName": "app",
+        "preset": "jest-expo",
+        "testMatch": [
+          "<rootDir>/src/**/__tests__/**/*.test.ts?(x)"
+        ],
+        "setupFilesAfterEnv": [
+          "<rootDir>/jest.setup.ts"
+        ],
+        "transformIgnorePatterns": [
+          "node_modules/(?!((jest-)?react-native|@react-native(-community)?)|expo(nent)?|@expo(nent)?/.*|@expo-google-fonts/.*|react-navigation|@react-navigation/.*|@sentry/react-native|native-base|react-native-svg|@stripe/.*|standard-navigation)"
+        ]
+      },
+      {
+        "displayName": "server",
+        "testEnvironment": "node",
+        "testMatch": [
+          "<rootDir>/server/**/__tests__/**/*.test.ts"
+        ],
+        "preset": "jest-expo/node"
+      }
+    ]
+  }
+}
