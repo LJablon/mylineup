@@ -1,0 +1,353 @@
+{
+  "researchedAt": "2026-10-26",
+  "verification": "Video URLs were read directly from official operator HTML. YouTube titles, authors, thumbnails and embed responses were verified through YouTube's public oEmbed endpoint. Videos were not downloaded; playback in mylineup remains to be checked.",
+  "media": [
+    {
+      "id": "pssc-surf-school",
+      "parkId": "palm-springs-surf-club",
+      "label": "Surf school overview",
+      "kind": "youtube",
+      "videoId": "kZB_XaPsRAM",
+      "watchUrl": "https://www.youtube.com/watch?v=kZB_XaPsRAM",
+      "embedUrl": "https://www.youtube.com/embed/kZB_XaPsRAM",
+      "thumbnailUrl": "https://i.ytimg.com/vi/kZB_XaPsRAM/hqdefault.jpg",
+      "verifiedTitle": "The Palm Springs Surf Club - SURF SCHOOL",
+      "author": "PSSCSURFTEAM",
+      "scope": "surf_school_overview",
+      "exactSetting": false,
+      "sourceUrl": "https://palmspringssurfclub.com/session/waikiki-wave/",
+      "note": "The official Waikiki page labels this Surf School. Do not label it an exact Waikiki-wave demonstration."
+    },
+    {
+      "id": "pssc-advanced-a-frame",
+      "parkId": "palm-springs-surf-club",
+      "label": "Advanced A-frame preview",
+      "kind": "youtube",
+      "videoId": "lAR8I7LjfVQ",
+      "watchUrl": "https://www.youtube.com/watch?v=lAR8I7LjfVQ",
+      "embedUrl": "https://www.youtube.com/embed/lAR8I7LjfVQ",
+      "thumbnailUrl": "https://i.ytimg.com/vi/lAR8I7LjfVQ/hqdefault.jpg",
+      "verifiedTitle": "The Palm Springs Surf Club | Advanced A-frame",
+      "author": "PSSCSURFTEAM",
+      "scope": "exact_setting",
+      "exactSetting": true,
+      "setting": "Advanced A-Frames",
+      "sourceUrl": "https://palmspringssurfclub.com/session/intermediate-a-frames/",
+      "note": "Intermediate uses this clip as a labeled Advanced A-frame reference."
+    },
+    {
+      "id": "pssc-five-slabs",
+      "parkId": "palm-springs-surf-club",
+      "label": "5 Slabs preview",
+      "kind": "youtube",
+      "videoId": "qFZaN11ha6c",
+      "watchUrl": "https://www.youtube.com/watch?v=qFZaN11ha6c",
+      "embedUrl": "https://www.youtube.com/embed/qFZaN11ha6c",
+      "thumbnailUrl": "https://i.ytimg.com/vi/qFZaN11ha6c/hqdefault.jpg",
+      "verifiedTitle": "The Palm Springs Surf Club | 5 Slabs",
+      "author": "PSSCSURFTEAM",
+      "scope": "exact_setting",
+      "exactSetting": true,
+      "setting": "5 Slabs",
+      "sourceUrl": "https://palmspringssurfclub.com/session/5-slabs/"
+    },
+    {
+      "id": "pssc-pool-rules",
+      "parkId": "palm-springs-surf-club",
+      "label": "Pool rules",
+      "kind": "youtube",
+      "videoId": "Rb8mJ1uAbX0",
+      "watchUrl": "https://www.youtube.com/watch?v=Rb8mJ1uAbX0",
+      "embedUrl": "https://www.youtube.com/embed/Rb8mJ1uAbX0",
+      "scope": "rules",
+      "exactSetting": false,
+      "sourceUrl": "https://palmspringssurfclub.com/session/waikiki-wave/",
+      "note": "Identified by the operator's heading Surf Pool Rules. This is not a wave preview. YouTube title metadata not checked."
+    },
+    {
+      "id": "revel-park-overview",
+      "parkId": "revel-surf",
+      "label": "Revel Surf park overview",
+      "kind": "mp4",
+      "videoUrl": "https://revelsurf.com/wp-content/uploads/2025/06/Revel-Surf-Fly-through.mp4",
+      "scope": "park_overview",
+      "exactSetting": false,
+      "sourceUrl": "https://revelsurf.com/",
+      "note": "Direct operator-hosted fly-through video in homepage HTML. Do not claim it depicts The Malibu, Trestles or V Land specifically. No setting-specific embedded videos found on the inspected surf page."
+    },
+    {
+      "id": "pssc-flowstate-how-it-works",
+      "parkId": "palm-springs-surf-club",
+      "label": "How Flowstate works at Palm Springs",
+      "kind": "vimeo",
+      "videoId": "1094243050",
+      "embedUrl": "https://player.vimeo.com/video/1094243050",
+      "watchUrl": "https://vimeo.com/1094243050",
+      "scope": "media_service_overview",
+      "exactSetting": false,
+      "sourceUrl": "https://palmspringssurfclub.com/flowstate-session-videos/",
+      "note": "Linked as an embedded Vimeo video in the official Flowstate explainer; title and playback not independently checked."
+    },
+    {
+      "id": "pssc-park-overview",
+      "parkId": "palm-springs-surf-club",
+      "label": "Palm Springs Surf Club overview",
+      "kind": "mp4",
+      "videoUrl": "https://palmspringssurfclub.com/wp-content/uploads/2024/11/NEW_WEBSITE_LOOP_v1a-2-1.mp4",
+      "scope": "park_overview",
+      "exactSetting": false,
+      "sourceUrl": "https://palmspringssurfclub.com/",
+      "checkedAt": "2026-11-21",
+      "note": "Official homepage footage for simultaneous comparison playback. General pool footage, not an exact wave-setting demonstration."
+    },
+    {
+      "id": "dsrt-park-overview",
+      "parkId": "dsrt-surf",
+      "label": "DSRT Surf overview",
+      "kind": "hls",
+      "videoUrl": "https://video.squarespace-cdn.com/content/v1/69c72eeba1c82c60322eda77/cc6c8c6e-2334-4540-9e64-f63e10554574/playlist.m3u8",
+      "scope": "park_overview",
+      "exactSetting": false,
+      "sourceUrl": "https://www.dsrtsurf.com/",
+      "checkedAt": "2026-11-21",
+      "note": "Official homepage video stream observed in the operator’s rendered page. General pool footage, not verified as any individual wave setting. Use the permanent master playlist, not expiring segment URLs."
+    },
+    {
+      "id": "pssc-lefts-rights-video",
+      "parkId": "palm-springs-surf-club",
+      "label": "Lefts & Rights preview",
+      "kind": "youtube",
+      "videoId": "pM6Ht_sSr2w",
+      "watchUrl": "https://www.youtube.com/watch?v=pM6Ht_sSr2w",
+      "embedUrl": "https://www.youtube.com/embed/pM6Ht_sSr2w",
+      "thumbnailUrl": "https://i.ytimg.com/vi/pM6Ht_sSr2w/hqdefault.jpg",
+      "verifiedTitle": "The Palm Springs Surf Club | Lefts & Rights",
+      "author": "PSSCSURFTEAM",
+      "scope": "exact_setting",
+      "exactSetting": true,
+      "setting": "Lefts & Rights",
+      "sourceUrl": "https://www.youtube.com/watch?v=pM6Ht_sSr2w"
+    }
+  ],
+  "sessionDescriptions": [
+    {
+      "id": "pssc-waikiki",
+      "parkId": "palm-springs-surf-club",
+      "setting": "Waikiki Wave",
+      "level": "Beginner",
+      "description": "A gentle, slow-peeling wave for learning to stand up and ride. The operator describes coached small-group sessions.",
+      "operatorTip": "Choose this when you are learning paddling and pop-ups; the operator includes instruction.",
+      "sourceUrl": "https://palmspringssurfclub.com/session/waikiki-wave/",
+      "descriptionType": "paraphrase_of_operator",
+      "mediaId": "pssc-surf-school",
+      "mediaLabel": "Surf school overview",
+      "exactSettingVideo": false,
+      "checkedAt": "2026-11-21",
+      "comparisonMediaId": "pssc-park-overview"
+    },
+    {
+      "id": "pssc-intermediate",
+      "parkId": "palm-springs-surf-club",
+      "setting": "Intermediate A-Frames",
+      "level": "Intermediate",
+      "description": "A split peak gives surfers both left and right rides, finishing in a closeout section for a final manoeuvre.",
+      "operatorTip": "The operator positions this session for surfers who can paddle into waves independently.",
+      "sourceUrl": "https://palmspringssurfclub.com/session/intermediate-a-frames/",
+      "descriptionType": "paraphrase_of_operator",
+      "mediaId": "pssc-advanced-a-frame",
+      "mediaLabel": "Advanced A-frame preview",
+      "exactSettingVideo": false,
+      "note": "Do not use lAR8I7LjfVQ here without explicitly labelling it Advanced A-frame.",
+      "checkedAt": "2026-11-21"
+    },
+    {
+      "id": "pssc-advanced",
+      "parkId": "palm-springs-surf-club",
+      "setting": "Advanced A-Frames",
+      "level": "Advanced",
+      "description": "A punchier split peak with sections suited to experienced surfers working on turns and other manoeuvres.",
+      "operatorTip": "Expect sets of six waves, according to the operator's current setting description.",
+      "sourceUrl": "https://palmspringssurfclub.com/session/advanced-a-frames/",
+      "descriptionType": "paraphrase_of_operator",
+      "mediaId": "pssc-advanced-a-frame",
+      "mediaLabel": "Advanced A-frame preview",
+      "exactSettingVideo": true,
+      "checkedAt": "2026-11-21"
+    },
+    {
+      "id": "pssc-slabs",
+      "parkId": "palm-springs-surf-club",
+      "setting": "5 Slabs",
+      "level": "Advanced / Expert",
+      "description": "A fast barrel begins immediately after takeoff, followed by a carving section and, on some waves, a final hittable section.",
+      "operatorTip": "The operator calls for strong paddling, a quick pop-up and prior barrel experience.",
+      "sourceUrl": "https://palmspringssurfclub.com/session/5-slabs/",
+      "descriptionType": "paraphrase_of_operator",
+      "mediaId": "pssc-five-slabs",
+      "mediaLabel": "5 Slabs preview",
+      "exactSettingVideo": true
+    },
+    {
+      "id": "revel-learn",
+      "parkId": "revel-surf",
+      "setting": "Learn to Surf",
+      "level": "Beginner",
+      "description": "Soft whitewater in the lagoon's bay, with land-based coaching before the surf.",
+      "operatorTip": "Designed for first-time surfers and those still learning to catch waves and stand.",
+      "sourceUrl": "https://revelsurf.com/surf/",
+      "descriptionType": "paraphrase_of_operator",
+      "mediaId": "revel-park-overview",
+      "mediaLabel": "Park overview",
+      "exactSettingVideo": false,
+      "checkedAt": "2026-11-21"
+    },
+    {
+      "id": "revel-malibu",
+      "parkId": "revel-surf",
+      "setting": "The Malibu",
+      "level": "Level II",
+      "description": "Mellow waist-high lefts and rights, with an easy takeoff and a closing section.",
+      "operatorTip": "The operator suggests this for surfers who can catch unbroken waves; longboards and funboards suit the setting.",
+      "sourceUrl": "https://revelsurf.com/surf/",
+      "descriptionType": "paraphrase_of_operator",
+      "mediaId": "revel-park-overview",
+      "mediaLabel": "Park overview",
+      "exactSettingVideo": false,
+      "checkedAt": "2026-11-21"
+    },
+    {
+      "id": "revel-trestles",
+      "parkId": "revel-surf",
+      "setting": "Trestles",
+      "level": "Level III",
+      "description": "Shoulder-high waves with a defined lip and a consistent peeling face for practising manoeuvres.",
+      "operatorTip": "The operator calls for strong paddling and a reliable pop-up.",
+      "sourceUrl": "https://revelsurf.com/surf/",
+      "descriptionType": "paraphrase_of_operator",
+      "mediaId": "revel-park-overview",
+      "mediaLabel": "Park overview",
+      "exactSettingVideo": false,
+      "checkedAt": "2026-11-21"
+    },
+    {
+      "id": "revel-v-land",
+      "parkId": "revel-surf",
+      "setting": "V Land",
+      "level": "Expert",
+      "description": "A quick takeoff into a wedging barrel that breaks over relatively shallow water.",
+      "operatorTip": "Despite its Level III heading, the operator explicitly restricts this advanced wave to expert surfers.",
+      "sourceUrl": "https://revelsurf.com/surf/",
+      "descriptionType": "paraphrase_of_operator",
+      "mediaId": "revel-park-overview",
+      "mediaLabel": "Park overview",
+      "exactSettingVideo": false
+    },
+    {
+      "id": "dsrt-beginner",
+      "parkId": "dsrt-surf",
+      "setting": "Malibu Beginner",
+      "level": "Beginner",
+      "description": "A gentle Malibu setting for surfers beginning to surf independently and building confidence with the fundamentals.",
+      "operatorTip": "New to surfing altogether? Ask the pool whether a coached Learn to Surf session is the right starting point.",
+      "sourceUrl": "https://www.dsrtsurf.com/malibu-beginner",
+      "descriptionType": "paraphrase_of_operator",
+      "mediaId": null,
+      "exactSettingVideo": false,
+      "checkedAt": "2026-11-21",
+      "comparisonMediaId": "dsrt-park-overview"
+    },
+    {
+      "id": "dsrt-intermediate",
+      "parkId": "dsrt-surf",
+      "setting": "Malibu Turbo",
+      "level": "Intermediate",
+      "description": "A larger Malibu setting with steeper sections, described by the pool as suitable for both shortboards and longboards.",
+      "operatorTip": "Confirm the pool’s current skill requirements before choosing this wave.",
+      "sourceUrl": "https://www.dsrtsurf.com/malibu-turbo",
+      "descriptionType": "paraphrase_of_operator",
+      "mediaId": null,
+      "exactSettingVideo": false,
+      "checkedAt": "2026-11-21",
+      "comparisonMediaId": "dsrt-park-overview"
+    },
+    {
+      "id": "dsrt-advanced",
+      "parkId": "dsrt-surf",
+      "setting": "Advanced Turns",
+      "level": "Advanced",
+      "description": "Chest-high waves for advanced surfers working on performance turns.",
+      "operatorTip": "The pool recommends a shortboard or fish for this setting.",
+      "sourceUrl": "https://www.dsrtsurf.com/advanced-turns",
+      "descriptionType": "paraphrase_of_operator",
+      "mediaId": null,
+      "exactSettingVideo": false,
+      "checkedAt": "2026-11-21",
+      "comparisonMediaId": "dsrt-park-overview"
+    },
+    {
+      "id": "pssc-lefts-rights",
+      "parkId": "palm-springs-surf-club",
+      "setting": "Lefts & Rights",
+      "level": "Advanced",
+      "description": "Surf both lefts and rights in one session, with a maximum of 12 surfers in the lineup.",
+      "sourceUrl": "https://www.youtube.com/watch?v=pM6Ht_sSr2w",
+      "mediaId": "pssc-lefts-rights-video",
+      "mediaLabel": "Lefts & Rights preview",
+      "exactSettingVideo": true
+    }
+  ],
+  "trustNotes": [
+    "These are operator descriptions, not independent local reviews.",
+    "No local expert, review, rating, firsthand surf experience or endorsement has been fabricated.",
+    "For future local knowledge, show the contributor's role, park, relevant wave setting, last surf date and verification basis; distinguish verified bookings from operator affiliation."
+  ],
+  "flowstate": {
+    "canonicalUrl": "https://flowstate.zone/",
+    "loginUrl": "https://flowstate.zone/en/login",
+    "publicApiDocsFound": false,
+    "publicOAuthDocsFound": false,
+    "publicIndividualShareUrlSchemaVerified": false,
+    "integrationStatus": "Commercial partner integrations are publicly described, but no public third-party surf-media API or OAuth contract was found in this bounded research.",
+    "destinations": [
+      {
+        "parkId": "palm-springs-surf-club",
+        "poolUrl": "https://flowstate.zone/en/pool/pssc",
+        "clipFinderUrl": "https://flowstate.zone/en/pool/pssc/clip-finder",
+        "sourceUrl": "https://palmspringssurfclub.com/flowstate-session-videos/"
+      },
+      {
+        "parkId": "urbnsurf-melbourne",
+        "poolUrl": "https://flowstate.zone/en/pool/urbnsurf-melbourne",
+        "sourceUrl": "https://urbnsurf.com/visit/clips-and-photos/"
+      },
+      {
+        "parkId": "urbnsurf-sydney",
+        "poolUrl": "https://flowstate.zone/en/pool/urbnsurf-sydney",
+        "sourceUrl": "https://urbnsurf.com/visit/clips-and-photos/"
+      },
+      {
+        "parkId": "lost-shore",
+        "poolUrl": "https://flowstate.zone/en/pool/lost-shore",
+        "sourceUrl": "https://www.lostshore.com/surf/flowstate/"
+      },
+      {
+        "parkId": "revel-surf",
+        "poolUrl": "https://flowstate.zone/",
+        "sourceUrl": "https://revelsurf.com/faq/",
+        "note": "Operator confirms Flowstate service, but no exact Revel park destination was found."
+      },
+      {
+        "parkId": "atlantic-park-surf",
+        "poolUrl": "https://flowstate.zone/",
+        "sourceUrl": "https://atlanticparksurf.com/flowstate",
+        "note": "Operator links provider homepage and asks users to select Atlantic Park."
+      }
+    ]
+  },
+  "surfeye": {
+    "parkId": "dsrt-surf",
+    "url": "https://dsrtsurf.surfeye.video/",
+    "sourceUrl": "https://www.dsrtsurf.com/",
+    "checkedAt": "2026-11-02"
+  }
+}
