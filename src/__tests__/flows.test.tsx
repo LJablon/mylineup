@@ -44,6 +44,12 @@ it('compares up to three waves and blocks a fourth', async () => {
   expect(screen.getByText('Waikiki Wave')).toBeTruthy();
   expect(screen.getByText('Intermediate A-Frames')).toBeTruthy();
   expect(screen.getByText('Advanced A-Frames')).toBeTruthy();
+  // YouTube clips play inside the card: full width, and identified so YouTube does not refuse them.
+  for (const embed of screen.getAllByTestId('webview')) {
+    expect(embed.props.source.uri).toContain('youtube-nocookie.com/embed/');
+    expect(embed.props.source.headers.Referer).toBe('https://com.mylineup.app');
+    expect(embed.props.containerStyle).toMatchObject({ alignSelf: 'stretch' });
+  }
 });
 
 it('favorites a session and a pool, and lists them under Saved', async () => {
