@@ -6,6 +6,7 @@ import { createElement, useEffect, useState } from 'react';
 import { Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { WebView } from 'react-native-webview';
 import type { Media } from '../lib/types';
+import { BUNDLED_VIDEOS } from './bundledVideos';
 import { colors, fonts } from './theme';
 
 // YouTube refuses to play (error 153) unless the embedding app identifies itself as https://<app id>.
@@ -90,7 +91,7 @@ export function WaveVideo({ media, poster, autoplay = false, mirrored = false, h
 
 function NativeVideo({ media, mirrored, height }: { media: Media; mirrored: boolean; height: number }) {
   const player = useVideoPlayer(
-    media.kind === 'hls' ? { uri: media.videoUrl!, contentType: 'hls' } : { uri: media.videoUrl! },
+    (media.bundledClip && BUNDLED_VIDEOS[media.bundledClip]) ?? (media.kind === 'hls' ? { uri: media.videoUrl!, contentType: 'hls' } : { uri: media.videoUrl! }),
     (p) => {
       p.muted = true;
       p.loop = true;

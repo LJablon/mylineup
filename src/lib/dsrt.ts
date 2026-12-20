@@ -97,7 +97,7 @@ export const DSRT_MEDIA: Media[] = DSRT_SETTINGS.map((s) => ({
   scope: 'wave_setting',
   exactSetting: true,
   label: 'DSRT Surf · ' + s.name,
-  videoUrl: mediaBase + 'video/sessions/' + s.clip + '.mp4',
+  bundledClip: s.clip,
   posterUrl: mediaBase + 'img/waves/' + s.clip + '.jpg',
   sourceUrl: DSRT_SOURCE,
   watchUrl: mediaBase + 'video/sessions/' + s.clip + '.mp4',

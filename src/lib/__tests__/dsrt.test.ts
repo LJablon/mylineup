@@ -1,4 +1,5 @@
 import { PARKS } from '../catalog';
+import { BUNDLED_VIDEOS } from '../../ui/bundledVideos';
 import {
   DSRT_MEDIA,
   dsrtBase,
@@ -78,7 +79,11 @@ describe('crowd factor and video', () => {
     const bay = day('2026-12-18').find((s) => s.waveSettingId === 'learn-to-surf')!;
     expect(dsrtVideoPresentation(bay)).toBeNull();
   });
-  it('points every setting at the DSRT first-time page clips', () => {
-    expect(DSRT_MEDIA.every((m) => m.videoUrl!.startsWith('https://book.dsrtsurf.com/assets/video/sessions/') && m.kind === 'mp4')).toBe(true);
+  it('plays every setting from its bundled DSRT clip', () => {
+    for (const m of DSRT_MEDIA) {
+      expect(m.kind).toBe('mp4');
+      expect(m.videoUrl).toBeUndefined();
+      expect(BUNDLED_VIDEOS[m.bundledClip!]).toBeDefined();
+    }
   });
 });
