@@ -8,6 +8,9 @@ import { WebView } from 'react-native-webview';
 import type { Media } from '../lib/types';
 import { colors, fonts } from './theme';
 
+// YouTube refuses to play (error 153) unless the embedding app identifies itself as https://<app id>.
+const APP_REFERER = 'https://com.mylineup.app';
+
 export function embedUrl(media: Media, autoplay: boolean) {
   const url = new URL(media.embedUrl!);
   url.searchParams.set('autoplay', autoplay ? '1' : '0');
@@ -72,8 +75,10 @@ export function WaveVideo({ media, poster, autoplay = false, mirrored = false, h
         })
       ) : (
         <WebView
-          source={{ uri }}
-          style={{ flex: 1, backgroundColor: 'black' }}
+          source={{ uri, headers: { Referer: APP_REFERER } }}
+          // The box centers its children, which would collapse the player to zero width.
+          containerStyle={styles.embed}
+          style={{ backgroundColor: 'black' }}
           allowsInlineMediaPlayback
           mediaPlaybackRequiresUserAction={false}
           allowsFullscreenVideo
@@ -124,6 +129,7 @@ function NativeVideo({ media, mirrored, height }: { media: Media; mirrored: bool
 
 const styles = StyleSheet.create({
   box: { width: '100%', borderRadius: 16, overflow: 'hidden', backgroundColor: colors.deep, alignItems: 'center', justifyContent: 'center' },
+  embed: { alignSelf: 'stretch' },
   play: { width: 58, height: 58, borderRadius: 29, backgroundColor: 'rgba(255,255,255,0.92)', alignItems: 'center', justifyContent: 'center' },
   playIcon: { color: colors.blue, fontSize: 22, marginLeft: 4 },
   unavailable: { color: colors.white, fontFamily: fonts.bold, fontSize: 12, backgroundColor: 'rgba(7,60,88,0.7)', paddingHorizontal: 10, paddingVertical: 6, borderRadius: 8 },
