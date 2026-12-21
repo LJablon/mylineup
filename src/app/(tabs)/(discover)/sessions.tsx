@@ -1,5 +1,5 @@
 import { router, useLocalSearchParams } from 'expo-router';
-import { useEffect, useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { PARKS, sessionsFor } from '../../../lib/catalog';
 import { addDays, isoDay, matchesTime, selectParks, type TimeOfDay } from '../../../lib/engine';
@@ -7,6 +7,7 @@ import { formatDate } from '../../../lib/format';
 import type { Level } from '../../../lib/types';
 import { useStore } from '../../../state/store';
 import { Screen } from '../../../ui/Chrome';
+import { CalendarIcon, CalendarSheet } from '../../../ui/DatePicker';
 import { Button, Empty, Eyebrow, H1, Notice, P, Select } from '../../../ui/kit';
 import { PoolCard } from '../../../ui/PoolCard';
 import { colors, fonts } from '../../../ui/theme';
@@ -16,6 +17,7 @@ export default function Sessions() {
   const { search } = state;
   const params = useLocalSearchParams<{ pool?: string }>();
   const today = isoDay(new Date());
+  const [calendarOpen, setCalendarOpen] = useState(false);
 
   // Opened from a pool's profile: show only that pool, wherever the guest is searching from.
   useEffect(() => {
@@ -48,7 +50,6 @@ export default function Sessions() {
       </Text>
 
       <View style={styles.days}>
-        <DayButton label="‹" disabled={search.date <= today} onPress={() => setDate(addDays(search.date, -1))} a11y="Previous day" />
         {[-2, -1, 0, 1, 2].map((n) => {
           const d = addDays(search.date, n);
           return (
@@ -66,8 +67,11 @@ export default function Sessions() {
             </Pressable>
           );
         })}
-        <DayButton label="›" onPress={() => setDate(addDays(search.date, 1))} a11y="Next day" />
+        <Pressable accessibilityRole="button" accessibilityLabel="Choose a date" onPress={() => setCalendarOpen(true)} style={styles.day}>
+          <CalendarIcon />
+        </Pressable>
       </View>
+      {calendarOpen ? <CalendarSheet value={search.date} min={today} onChange={setDate} onClose={() => setCalendarOpen(false)} /> : null}
 
       <View style={styles.toolbar}>
         <Text style={styles.filtersTitle}>Filters</Text>
@@ -120,14 +124,6 @@ export default function Sessions() {
   );
 }
 
-function DayButton({ label, onPress, disabled, a11y }: { label: string; onPress: () => void; disabled?: boolean; a11y: string }) {
-  return (
-    <Pressable accessibilityRole="button" accessibilityLabel={a11y} disabled={disabled} onPress={onPress} style={[styles.day, { flex: 0.8 }, disabled && { opacity: 0.4 }]}>
-      <Text style={styles.arrow}>{label}</Text>
-    </Pressable>
-  );
-}
-
 const styles = StyleSheet.create({
   where: { fontFamily: fonts.regular, fontSize: 12, color: colors.muted },
   days: { flexDirection: 'row', gap: 5, marginVertical: 15 },
@@ -135,7 +131,6 @@ const styles = StyleSheet.create({
   dayActive: { backgroundColor: colors.blue, borderColor: colors.blue },
   dayName: { fontFamily: fonts.regular, fontSize: 10, color: colors.ink },
   dayNum: { fontFamily: fonts.bold, fontSize: 19, color: colors.ink },
-  arrow: { fontSize: 21, color: colors.ink },
   toolbar: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 },
   filtersTitle: { fontFamily: fonts.bold, fontSize: 14, color: colors.ink },
   guide: { fontFamily: fonts.bold, fontSize: 14, color: colors.ink, marginTop: 18, marginBottom: 4 },
