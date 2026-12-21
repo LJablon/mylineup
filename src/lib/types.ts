@@ -87,6 +87,8 @@ export interface Media {
   exactSetting: boolean;
   videoId?: string;
   videoUrl?: string;
+  /** Name of a clip bundled with the app (see ui/bundledVideos), played instead of videoUrl. */
+  bundledClip?: string;
   embedUrl?: string;
   watchUrl?: string;
   posterUrl?: string;
