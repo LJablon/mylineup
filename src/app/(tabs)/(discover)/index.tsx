@@ -9,7 +9,7 @@ import { accessLabel, filterDirectory, REGIONS, typeLabel, WORLD_POOLS } from '.
 import { isoDay, selectParks } from '../../../lib/engine';
 import { LOCATIONS, useStore } from '../../../state/store';
 import { Screen } from '../../../ui/Chrome';
-import { DateStepper } from '../../../ui/DateStepper';
+import { DatePicker } from '../../../ui/DatePicker';
 import { Button, Card, Empty, ErrorText, Eyebrow, H1, H2, Legal, P, s as kit, Select } from '../../../ui/kit';
 import { PoolCard } from '../../../ui/PoolCard';
 import { LinearGradientShade } from '../../../ui/Shade';
@@ -74,7 +74,7 @@ export default function Discover() {
         <ErrorText>{locationError}</ErrorText>
         <View style={{ flexDirection: 'row', gap: 12 }}>
           <View style={{ flex: 1.2 }}>
-            <DateStepper label="WHEN?" value={search.date} min={today} onChange={(date) => dispatch({ type: 'setSearch', patch: { date } })} />
+            <DatePicker label="WHEN?" value={search.date} min={today} onChange={(date) => dispatch({ type: 'setSearch', patch: { date } })} />
           </View>
           <View style={{ flex: 1 }}>
             <Select label="WITHIN" value={search.radius} options={RADII.map((v) => ({ value: v, label: `${v} miles` }))} onChange={(radius) => dispatch({ type: 'setSearch', patch: { radius } })} />
@@ -98,7 +98,7 @@ export default function Discover() {
           <Text style={styles.dealPill}>Preview offers</Text>
         </View>
         <P style={{ color: colors.muted, marginBottom: 10 }}>A little less on the session. A little more in the water.</P>
-        <DateStepper label="Deals for" value={search.date} min={today} onChange={(date) => dispatch({ type: 'setSearch', patch: { date } })} />
+        <DatePicker label="Deals for" value={search.date} min={today} onChange={(date) => dispatch({ type: 'setSearch', patch: { date } })} />
         <Text style={styles.dealLoc}>
           {search.location?.name || 'All pilot pools'}
           {search.location ? ` · within ${search.radius} miles` : ''}

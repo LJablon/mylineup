@@ -4,6 +4,7 @@ import { Alert } from 'react-native';
 import { PARKS, sessionsFor } from '../lib/catalog';
 import { dsrtVideoPresentation, needsDsrtDirection, selectDsrtDirection } from '../lib/dsrt';
 import { addDays, isoDay } from '../lib/engine';
+import { formatDate } from '../lib/format';
 
 jest.setTimeout(20000);
 
@@ -27,6 +28,25 @@ it('Discover shows the search card and the daily deals', async () => {
   expect(screen.getByText('Daily Deals 🔥')).toBeTruthy();
   await fireEvent.press(screen.getByText('Find sessions'));
   await waitFor(() => expect(screen).toHavePathname('/sessions'));
+});
+
+it('jumps to a date in another month from the calendar', async () => {
+  const longDate = (d: string) => formatDate(d, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
+  const target = `${addDays(`${date.slice(0, 7)}-01`, 31).slice(0, 7)}-15`;
+  await openApp('/sessions');
+  await fireEvent.press(screen.getByLabelText('Choose a date'));
+  await fireEvent.press(screen.getByLabelText('Next month'));
+  await fireEvent.press(screen.getByLabelText(longDate(target)));
+  expect(screen.queryByLabelText('Next month')).toBeNull();
+  expect(screen.getByText(formatDate(target, { month: 'long', day: 'numeric' }))).toBeTruthy();
+});
+
+it('does not let a past surf be logged on a future date', async () => {
+  const today = isoDay(new Date());
+  await openApp('/log', 'Surf date');
+  await fireEvent.press(screen.getByLabelText(/^Surf date: /));
+  expect(screen.getByLabelText('Next month')).toBeDisabled();
+  expect(screen.getByLabelText(formatDate(today, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }))).toBeEnabled();
 });
 
 it('compares up to three waves and blocks a fourth', async () => {

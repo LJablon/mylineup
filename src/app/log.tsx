@@ -9,7 +9,7 @@ import { sessionPhase } from '../lib/lineup';
 import type { Level, LineupRecord } from '../lib/types';
 import { validateLog } from '../lib/validation';
 import { useStore } from '../state/store';
-import { DateStepper } from '../ui/DateStepper';
+import { DatePicker } from '../ui/DatePicker';
 import { Button, ErrorText, H2, Legal, LinkButton, Muted, P, s as kit, Select } from '../ui/kit';
 import { colors } from '../ui/theme';
 
@@ -76,7 +76,7 @@ export default function LogForm() {
         <>
           <Muted>Keep the waves you’ve surfed and your session videos together.</Muted>
           <Select label="Pool" value={parkId} onChange={setParkId} options={PARKS.map((p) => ({ value: p.id, label: p.name }))} />
-          <DateStepper label="Surf date" value={date} max={isoDay(new Date())} onChange={setDate} />
+          <DatePicker label="Surf date" value={date} max={isoDay(new Date())} onChange={setDate} />
           <View style={{ flexDirection: 'row', gap: 12 }}>
             <Field style={{ flex: 1 }} label="Local start time (HH:MM)" value={start} onChangeText={setStart} placeholder="09:00" keyboardType="numbers-and-punctuation" />
             <Field style={{ flex: 1 }} label="Time surfed (min)" value={duration} onChangeText={setDuration} placeholder="e.g. 60" keyboardType="number-pad" />
