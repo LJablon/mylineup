@@ -11,6 +11,7 @@ import {
   ScrollView,
   StyleSheet,
   Text,
+  useWindowDimensions,
   View,
   type StyleProp,
   type TextStyle,
@@ -31,6 +32,12 @@ const LOGO_BACKGROUND: Record<string, string> = { 'palm-springs-surf-club': '#07
 export const notify = (message: string) => (Platform.OS === 'web' ? globalThis.alert?.(message) : Alert.alert(message));
 
 export const openLink = (url: string) => WebBrowser.openBrowserAsync(url).catch(() => {});
+
+/** Larger system text eats a row just like a narrower phone does, so judge the two together. */
+export function useCompact() {
+  const { width, fontScale } = useWindowDimensions();
+  return width / fontScale < 360;
+}
 
 type TextProps = { children: ReactNode; style?: StyleProp<TextStyle>; numberOfLines?: number };
 

@@ -208,5 +208,7 @@ export const dsrtBase = (s: Session): Session =>
       }
     : s;
 
-export const dsrtSpotsLabel = (d: DirectionOption) =>
-  `${d.direction}: ${d.spots} spot${d.spots === 1 ? '' : 's'} available${d.spots ? '' : ' · Sold out'}`;
+export const dsrtSpotsLabel = (d: DirectionOption, short = false) =>
+  short
+    ? `${d.direction}: ${d.spots ? `${d.spots} spot${d.spots === 1 ? '' : 's'}` : 'Sold out'}`
+    : `${d.direction}: ${d.spots} spot${d.spots === 1 ? '' : 's'} available${d.spots ? '' : ' · Sold out'}`;

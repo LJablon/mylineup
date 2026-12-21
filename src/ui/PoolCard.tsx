@@ -2,13 +2,13 @@ import { Image } from 'expo-image';
 import { LinearGradientShade } from './Shade';
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { waveName, zoneLabel } from '../lib/catalog';
 import { dsrtSpotsLabel, needsDsrtDirection } from '../lib/dsrt';
 import { dollars, formatDate, time } from '../lib/format';
 import type { Park, Session } from '../lib/types';
 import { useStore } from '../state/store';
-import { Checkbox, Heart, notify, PoolLogo, POOL_IMAGES } from './kit';
+import { Checkbox, Heart, notify, PoolLogo, POOL_IMAGES, useCompact } from './kit';
 import { colors, fonts } from './theme';
 
 export function PriceText({ session, size = 17 }: { session: Session; size?: number }) {
@@ -27,6 +27,8 @@ export function PriceText({ session, size = 17 }: { session: Session; size?: num
 
 export function SessionRow({ session, parkName }: { session: Session; parkName: string }) {
   const { toggleCompare, isComparing, state, dispatch } = useStore();
+  const { fontScale } = useWindowDimensions();
+  const compact = useCompact();
   const comparing = isComparing(session);
   const saved = state.savedSessions.some((x) => x.id === session.id);
   const name = `${parkName} ${time(session.hour)} ${waveName(session)}`;
@@ -34,9 +36,9 @@ export function SessionRow({ session, parkName }: { session: Session; parkName: 
   const pickSide = needsDsrtDirection(session);
   const open = () => router.push(pickSide ? `/direction/${encodeURIComponent(session.id)}` : `/wave/${encodeURIComponent(session.id)}`);
   return (
-    <View style={[st.session, !session.spots && { backgroundColor: colors.soldBg }]}>
+    <View style={[st.session, compact && st.sessionCompact, !session.spots && { backgroundColor: colors.soldBg }]}>
       <Pressable accessibilityRole="button" accessibilityLabel={`View wave: ${name}`} onPress={open} style={st.hit}>
-        <View style={{ width: 66 }}>
+        <View style={{ width: Math.max(66, 46 * fontScale) }}>
           <Text style={st.time}>
             {session.deal ? '🔥 ' : ''}
             {clock}
@@ -51,7 +53,7 @@ export function SessionRow({ session, parkName }: { session: Session; parkName: 
               .filter((d) => d.offered)
               .map((d) => (
                 <Text key={d.id} style={[st.spots, !d.spots && st.none]}>
-                  {dsrtSpotsLabel(d)}
+                  {dsrtSpotsLabel(d, compact)}
                 </Text>
               ))
           ) : (
@@ -66,7 +68,7 @@ export function SessionRow({ session, parkName }: { session: Session; parkName: 
       <View style={st.actions}>
         <Pressable accessibilityRole="button" accessibilityLabel={`View wave details for ${name}`} onPress={open} hitSlop={6}>
           <Text style={st.viewWave}>
-            View wave <Text style={st.viewNote}>Video & details</Text>
+            View wave{compact ? null : <Text style={st.viewNote}> Video & details</Text>}
           </Text>
         </Pressable>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 14 }}>
@@ -198,6 +200,7 @@ const st = StyleSheet.create({
   dayHead: { padding: 14, borderTopWidth: 1, borderTopColor: colors.line },
   dayTitle: { fontFamily: fonts.bold, fontSize: 14, color: colors.ink },
   session: { borderTopWidth: 1, borderTopColor: colors.line, paddingHorizontal: 12, paddingVertical: 10 },
+  sessionCompact: { paddingVertical: 14 },
   hit: { flexDirection: 'row', gap: 10, alignItems: 'flex-start' },
   time: { fontFamily: fonts.bold, fontSize: 16, color: colors.blue, textDecorationLine: 'underline' },
   meridiem: { fontSize: 10 },
@@ -210,7 +213,7 @@ const st = StyleSheet.create({
   struck: { fontFamily: fonts.regular, fontSize: 11, color: colors.muted, textDecorationLine: 'line-through' },
   pricePending: { fontFamily: fonts.bold, fontSize: 11, color: colors.muted },
   per: { fontFamily: fonts.regular, fontSize: 8, color: colors.muted, marginTop: 2 },
-  actions: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: 8 },
+  actions: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', marginTop: 8 },
   viewWave: { fontFamily: fonts.bold, fontSize: 12, color: colors.blue },
   viewNote: { fontFamily: fonts.regular, color: colors.muted, fontSize: 10 },
   sessionHeart: { fontSize: 20, color: colors.blue },
