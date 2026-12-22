@@ -3,6 +3,7 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { accessLabel, poolSessionAction, typeLabel, WORLD_POOLS } from '../../lib/directory';
 import { Button, Empty, Eyebrow, H2, Legal, LinkButton, openLink, P, POOL_IMAGES } from '../../ui/kit';
+import { directoryImages } from '../../ui/directoryImages';
 import { colors, fonts } from '../../ui/theme';
 
 export default function PoolProfile() {
@@ -10,11 +11,13 @@ export default function PoolProfile() {
   const pool = WORLD_POOLS.find((p) => p.id === id);
   if (!pool) return <Empty title="Pool not found." body="It may have been removed from the directory." />;
   const action = poolSessionAction(pool);
-  const photo = POOL_IMAGES[pool.id]?.photo;
+  const { photo, logo } = POOL_IMAGES[pool.id] ?? directoryImages[pool.id] ?? {};
+  const backgroundColor = directoryImages[pool.id]?.background ?? (pool.id === 'palm-springs-surf-club' ? colors.deep : colors.white);
   return (
     <ScrollView contentContainerStyle={{ paddingBottom: 48 }}>
       <View style={styles.hero}>
         {photo ? <Image source={photo} style={StyleSheet.absoluteFill} contentFit="cover" accessibilityLabel={`${pool.name} surf destination`} /> : <Text style={styles.fallback}>≋{'\n'}Pool photo coming soon</Text>}
+        {logo ? <Image source={logo} contentFit="contain" accessibilityLabel={pool.name + ' logo'} style={{ position: 'absolute', left: 18, bottom: 15, width: 70, height: 56, borderRadius: 12, backgroundColor }} /> : null}
       </View>
       <View style={{ padding: 20, gap: 8 }}>
         <Eyebrow>{typeLabel(pool)}</Eyebrow>

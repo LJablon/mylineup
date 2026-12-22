@@ -1,5 +1,7 @@
 // End-to-end flows through the real app routes (src/app) with expo-router's test renderer.
 import { act, fireEvent, renderRouter, screen, waitFor } from 'expo-router/testing-library';
+import { WORLD_POOLS } from '../lib/directory';
+import { globeScene, home } from '../lib/globe';
 import { Alert } from 'react-native';
 import { PARKS, sessionsFor } from '../lib/catalog';
 import { dsrtVideoPresentation, needsDsrtDirection, selectDsrtDirection } from '../lib/dsrt';
@@ -139,4 +141,25 @@ it('logs a past surf with a Flowstate clip and links to the clip finder', async 
   expect(screen.getByText('Glassy.')).toBeTruthy();
   expect(screen.getByText('Watch session ↗')).toBeTruthy();
   expect(screen.getByText('Find your clips on Flowstate ↗')).toBeTruthy();
+});
+
+it('replaces globe selections with a search and exposes the full list', async () => {
+  await openApp('/');
+  const globe = screen.getByTestId('pool-globe');
+  const [pin, other] = globeScene(home('all'), WORLD_POOLS, 340).pins;
+  for (const { x, y, pools } of [pin, other]) {
+    await fireEvent(globe, 'responderGrant', { nativeEvent: { touches: [{ pageX: x, pageY: y }] } });
+    await fireEvent(globe, 'responderRelease', { nativeEvent: { touches: [], locationX: x, locationY: y } });
+    expect(screen.getByLabelText(pools[0].name + ' details')).toBeTruthy();
+  }
+  expect(screen.queryByLabelText(pin.pools[0].name + ' details')).toBeNull();
+  const input = screen.getByLabelText('Find a pool');
+  await fireEvent.changeText(input, 'Wai Kai');
+  expect(screen.queryByText(/Selected on the globe/)).toBeNull();
+  expect(screen.getByText('1 pool found')).toBeTruthy();
+  expect(screen.getByLabelText('The LineUp at Wai Kai details')).toBeTruthy();
+  await fireEvent.changeText(input, '');
+  await fireEvent.press(screen.getByText('List'));
+  expect(screen.getByText(WORLD_POOLS.length + ' pools found')).toBeTruthy();
+  expect(screen.getByLabelText(WORLD_POOLS[WORLD_POOLS.length - 1].name + ' details')).toBeTruthy();
 });

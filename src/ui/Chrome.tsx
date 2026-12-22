@@ -41,10 +41,10 @@ export function CompareTray() {
   );
 }
 
-export function Screen({ children, tray = true }: { children: ReactNode; tray?: boolean }) {
+export function Screen({ children, tray = true, scrollEnabled = true }: { children: ReactNode; tray?: boolean; scrollEnabled?: boolean }) {
   return (
     <View style={{ flex: 1, backgroundColor: colors.bg }}>
-      <ScrollView contentContainerStyle={{ padding: 24, paddingBottom: 110 }} keyboardShouldPersistTaps="handled">
+      <ScrollView scrollEnabled={scrollEnabled} contentContainerStyle={{ padding: 24, paddingBottom: 110 }} keyboardShouldPersistTaps="handled">
         {children}
       </ScrollView>
       {tray ? <CompareTray /> : null}

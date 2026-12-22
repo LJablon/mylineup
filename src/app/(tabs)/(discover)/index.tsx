@@ -5,12 +5,13 @@ import { useMemo, useState } from 'react';
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { PARKS, sessionsFor } from '../../../lib/catalog';
 import { dealSessions } from '../../../lib/deals';
-import { accessLabel, filterDirectory, REGIONS, typeLabel, WORLD_POOLS } from '../../../lib/directory';
+import { accessLabel, filterDirectory, REGIONS, typeLabel, WORLD_POOLS, type WorldPool } from '../../../lib/directory';
 import { isoDay, selectParks } from '../../../lib/engine';
 import { LOCATIONS, useStore } from '../../../state/store';
 import { Screen } from '../../../ui/Chrome';
 import { DatePicker } from '../../../ui/DatePicker';
 import { Button, Card, Empty, ErrorText, Eyebrow, H1, H2, Legal, P, s as kit, Select } from '../../../ui/kit';
+import { PoolGlobe } from '../../../ui/PoolGlobe';
 import { PoolCard } from '../../../ui/PoolCard';
 import { LinearGradientShade } from '../../../ui/Shade';
 import { colors, fonts } from '../../../ui/theme';
@@ -21,6 +22,7 @@ export default function Discover() {
   const { state, dispatch } = useStore();
   const { search } = state;
   const today = isoDay(new Date());
+  const [rotating, setRotating] = useState(false);
   const [locating, setLocating] = useState(false);
   const [locationError, setLocationError] = useState('');
 
@@ -54,7 +56,7 @@ export default function Discover() {
   );
 
   return (
-    <Screen>
+    <Screen scrollEnabled={!rotating}>
       <View style={styles.hero}>
         <Image source={require('../../../../assets/pools/palm2.webp')} style={StyleSheet.absoluteFill} contentFit="cover" />
         <LinearGradientShade horizontal />
@@ -115,18 +117,24 @@ export default function Discover() {
         )}
       </View>
 
-      <WorldDirectory />
+      <WorldDirectory onGesture={setRotating} />
     </Screen>
   );
 }
 
-function WorldDirectory() {
+function WorldDirectory({ onGesture }: { onGesture: (active: boolean) => void }) {
+  const [list, setList] = useState(false);
+  const [selected, setSelected] = useState<WorldPool[]>([]);
+  function changeFilter(set: (value: string) => void) {
+    return (value: string) => { setSelected([]); set(value); };
+  }
   const [query, setQuery] = useState('');
   const [region, setRegion] = useState('all');
   const [type, setType] = useState('all');
   const [access, setAccess] = useState('all');
   const searching = !!query.trim() || region !== 'all' || type !== 'all' || access !== 'all';
-  const results = searching ? filterDirectory(WORLD_POOLS, { query, region, type, access }) : WORLD_POOLS.filter((p) => p.pilot);
+  const filtered = useMemo(() => filterDirectory(WORLD_POOLS, { query, region, type, access }), [query, region, type, access]);
+  const results = selected.length ? selected : searching || list ? filtered : [];
   const countries = new Set(WORLD_POOLS.map((p) => p.country)).size;
   return (
     <View style={{ marginTop: 30 }}>
@@ -138,20 +146,38 @@ function WorldDirectory() {
           <Text style={styles.explorerCount}>
             <Text style={{ fontFamily: fonts.bold }}>{WORLD_POOLS.length}</Text> locations · <Text style={{ fontFamily: fonts.bold }}>{countries}</Text> countries
           </Text>
+          <View style={{ flexDirection: 'row', gap: 4 }}>
+            {['Globe', 'List'].map((label, index) => (
+              <Pressable key={label} accessibilityRole="button" accessibilityState={{ selected: list === !!index }}
+                style={[styles.mode, list === !!index && { backgroundColor: colors.white }]}
+                onPress={() => { setList(!!index); setSelected([]); onGesture(false); }}>
+                <Text style={{ fontFamily: fonts.bold, fontSize: 12, color: list === !!index ? colors.deep : colors.white }}>{label}</Text>
+              </Pressable>
+            ))}
+          </View>
         </View>
+        {!list && <PoolGlobe key={region} pools={filtered} region={region} selected={selected} onPick={setSelected} onGesture={onGesture} />}
+        {selected.length > 0 && (
+          <View style={{ paddingHorizontal: 16, paddingTop: 12 }}>
+            <Text style={styles.resultsHead}>Selected on the globe · {selected.length}</Text>
+            {selected.map(p => (
+              <PoolResult key={p.id} pool={p} />
+            ))}
+          </View>
+        )}
         <View style={{ padding: 16, gap: 10 }}>
           <Text style={kit.label}>Find a pool</Text>
-          <TextInput value={query} onChangeText={setQuery} placeholder="Pool, city or country" placeholderTextColor={colors.muted} style={[kit.input, kit.inputText, { backgroundColor: colors.pale }]} accessibilityLabel="Find a pool" />
+          <TextInput value={query} onChangeText={changeFilter(setQuery)} placeholder="Pool, city or country" placeholderTextColor={colors.muted} style={[kit.input, kit.inputText, { backgroundColor: colors.pale }]} accessibilityLabel="Find a pool" />
           <View style={{ flexDirection: 'row', gap: 8 }}>
-            <Select compact style={{ flex: 1 }} value={region} onChange={setRegion} options={[{ value: 'all', label: 'All regions' }, ...REGIONS.map((r) => ({ value: r, label: r }))]} />
-            <Select compact style={{ flex: 1 }} value={type} onChange={setType} options={[{ value: 'all', label: 'All wave types' }, { value: 'lagoon', label: 'Surf lagoons' }, { value: 'standing', label: 'Standing waves' }]} />
+            <Select compact style={{ flex: 1 }} value={region} onChange={changeFilter(setRegion)} options={[{ value: 'all', label: 'All regions' }, ...REGIONS.map((r) => ({ value: r, label: r }))]} />
+            <Select compact style={{ flex: 1 }} value={type} onChange={changeFilter(setType)} options={[{ value: 'all', label: 'All wave types' }, { value: 'lagoon', label: 'Surf lagoons' }, { value: 'standing', label: 'Standing waves' }]} />
           </View>
           <View style={{ flexDirection: 'row', gap: 8 }}>
             <Select
               compact
               style={{ flex: 1 }}
               value={access}
-              onChange={setAccess}
+              onChange={changeFilter(setAccess)}
               options={[
                 { value: 'all', label: 'All access' },
                 { value: 'public', label: 'Public access' },
@@ -166,6 +192,7 @@ function WorldDirectory() {
               label="Reset filters"
               style={{ flex: 1, minHeight: 42 }}
               onPress={() => {
+                setSelected([]);
                 setQuery('');
                 setRegion('all');
                 setType('all');
@@ -173,18 +200,9 @@ function WorldDirectory() {
               }}
             />
           </View>
-          <Text style={styles.resultsHead}>{searching ? `${results.length} ${results.length === 1 ? 'pool' : 'pools'} found` : 'MyLineup pilot pools'}</Text>
-          {results.slice(0, 40).map((p) => (
-            <Pressable key={p.id} accessibilityRole="button" accessibilityLabel={`${p.name} details`} onPress={() => router.push(`/pool/${p.id}`)} style={styles.result}>
-              <View style={{ flex: 1 }}>
-                <Text style={styles.resultName}>{p.name}</Text>
-                <Text style={styles.resultMeta}>
-                  {p.city}, {p.country} · {typeLabel(p)} · {accessLabel(p)}
-                </Text>
-              </View>
-              {p.pilot ? <Text style={styles.pilotTag}>Pilot</Text> : null}
-              <Text style={{ color: colors.blue }}>›</Text>
-            </Pressable>
+          {!selected.length && <Text style={styles.resultsHead}>{searching || list ? `${results.length} ${results.length === 1 ? 'pool' : 'pools'} found` : 'Tap a pin or search for a pool.'}</Text>}
+          {!selected.length && results.map((p) => (
+            <PoolResult key={p.id} pool={p} />
           ))}
           {searching && !results.length ? <P style={{ color: colors.muted }}>No pools match. Try another name or clear your filters.</P> : null}
         </View>
@@ -196,6 +214,21 @@ function WorldDirectory() {
   );
 }
 
+function PoolResult({ pool: p }: { pool: WorldPool }) {
+  return (
+    <Pressable accessibilityRole="button" accessibilityLabel={`${p.name} details`} onPress={() => router.push(`/pool/${p.id}`)} style={styles.result}>
+      <View style={{ flex: 1 }}>
+        <Text style={styles.resultName}>{p.name}</Text>
+        <Text style={styles.resultMeta}>
+          {p.city}, {p.country} · {typeLabel(p)} · {accessLabel(p)}
+        </Text>
+      </View>
+      {p.pilot ? <Text style={styles.pilotTag}>Pilot</Text> : null}
+      <Text style={{ color: colors.blue }}>›</Text>
+    </Pressable>
+  );
+}
+
 const styles = StyleSheet.create({
   hero: { borderRadius: 22, minHeight: 228, padding: 23, paddingTop: 27, overflow: 'hidden', backgroundColor: colors.deep },
   search: { marginTop: 16, marginBottom: 28, gap: 10, borderRadius: 18, shadowColor: '#194761', shadowOpacity: 0.06, shadowRadius: 12, shadowOffset: { width: 0, height: 10 } },
@@ -203,8 +236,9 @@ const styles = StyleSheet.create({
   dealLoc: { fontFamily: fonts.regular, fontSize: 12, color: colors.muted, marginTop: 12 },
   dealNote: { fontFamily: fonts.regular, fontSize: 11, color: colors.deal, marginTop: 4 },
   explorer: { borderRadius: 18, borderWidth: 1, borderColor: colors.line, backgroundColor: colors.white, overflow: 'hidden' },
-  explorerHead: { backgroundColor: colors.deep, padding: 16 },
-  explorerCount: { color: colors.white, fontFamily: fonts.regular, fontSize: 13 },
+  mode: { paddingVertical: 9, paddingHorizontal: 10, borderRadius: 16 },
+  explorerHead: { backgroundColor: colors.deep, padding: 12, flexDirection: 'row', alignItems: 'center', gap: 6 },
+  explorerCount: { flex: 1, color: colors.white, fontFamily: fonts.regular, fontSize: 13 },
   explorerFoot: { borderTopWidth: 1, borderTopColor: colors.line, padding: 16 },
   resultsHead: { fontFamily: fonts.bold, fontSize: 12, color: colors.muted, marginTop: 6 },
   result: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 12, borderBottomWidth: 1, borderBottomColor: colors.line },
