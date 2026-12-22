@@ -130,6 +130,11 @@ it('logs a past surf with a Flowstate clip and links to the clip finder', async 
   await openApp('/lineup');
   await fireEvent.press(screen.getByText('+ Add a past surf'));
   await waitFor(() => expect(screen).toHavePathname('/log'));
+  // The runner may be a day ahead of the pool. Pick an unambiguously past surf.
+  const lastMonth = addDays(isoDay(new Date()).slice(0, 7) + '-01', -7);
+  await fireEvent.press(screen.getByLabelText(/^Surf date:/));
+  await fireEvent.press(screen.getByLabelText('Previous month'));
+  await fireEvent.press(screen.getByLabelText(formatDate(lastMonth, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })));
   await fireEvent.changeText(screen.getByLabelText('Session video link · Flowstate or Surfeye (optional)'), 'https://example.com/x');
   await fireEvent.press(screen.getByText('Save surf log'));
   expect(screen.getByText('Use an HTTPS share link from flowstate.zone or surfeye.video.')).toBeTruthy();
